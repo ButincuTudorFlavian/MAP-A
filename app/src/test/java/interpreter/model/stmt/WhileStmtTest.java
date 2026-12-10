@@ -24,7 +24,7 @@ class WhileStmtTest {
     @TempDir
     Path tempDir;
 
-    private PrgState runLoop(int start) throws MyException {
+    private PrgState runLoop(int start) throws Exception {
 
         IStmt body = new CompStmt(
                 new PrintStmt(new VarExp("v")),
@@ -75,7 +75,7 @@ class WhileStmtTest {
     }
 
     @Test
-    void whileRunsZeroTimes() throws MyException {
+    void whileRunsZeroTimes() throws Exception {
         PrgState state = runLoop(0);
 
         assertEquals(
@@ -87,7 +87,7 @@ class WhileStmtTest {
     }
 
     @Test
-    void whileRunsOnce() throws MyException {
+    void whileRunsOnce() throws Exception {
         PrgState state = runLoop(1);
 
         assertEquals(
@@ -102,7 +102,7 @@ class WhileStmtTest {
     }
 
     @Test
-    void whileRunsSeveralTimes() throws MyException {
+    void whileRunsSeveralTimes() throws Exception {
         PrgState state = runLoop(4);
 
         assertEquals(
@@ -141,7 +141,7 @@ class WhileStmtTest {
 
     @Test
     void trueConditionPushesBodyBeforeLoop()
-            throws MyException {
+            throws Exception {
 
         PrgState state = PrgState.of(new NopStmt());
 
@@ -169,7 +169,7 @@ class WhileStmtTest {
 
     @Test
     void falseConditionDoesNotPushBody()
-            throws MyException {
+            throws Exception {
 
         PrgState state = PrgState.of(new NopStmt());
 

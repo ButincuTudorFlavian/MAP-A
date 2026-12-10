@@ -32,7 +32,7 @@ class A4ExamplesTest {
     private PrgState runExample(
             IStmt program,
             String logName
-    ) throws MyException {
+    ) throws Exception {
 
         PrgState state = PrgState.of(program);
 
@@ -51,7 +51,7 @@ class A4ExamplesTest {
     }
 
     @Test
-    void ex1PrintsTwo() throws MyException {
+    void ex1PrintsTwo() throws Exception {
 
         PrgState state = runExample(
                 Examples.EX1,
@@ -70,7 +70,7 @@ class A4ExamplesTest {
     }
 
     @Test
-    void ex2PrintsEighteen() throws MyException {
+    void ex2PrintsEighteen() throws Exception {
 
         PrgState state = runExample(
                 Examples.EX2,
@@ -94,7 +94,7 @@ class A4ExamplesTest {
     }
 
     @Test
-    void ex3ExecutesThenBranch() throws MyException {
+    void ex3ExecutesThenBranch() throws Exception {
 
         PrgState state = runExample(
                 Examples.EX3,
@@ -139,7 +139,7 @@ class A4ExamplesTest {
 
     @Test
     void ex5ReadsTwoNumbersFromFile()
-            throws MyException, IOException {
+            throws Exception {
 
         Path inputFile = tempDir.resolve("numbers.in");
 
@@ -170,7 +170,7 @@ class A4ExamplesTest {
     }
 
     @Test
-    void ex6PrintsSmallerNumber() throws MyException {
+    void ex6PrintsSmallerNumber() throws Exception {
 
         PrgState state = runExample(
                 Examples.EX6,
@@ -184,7 +184,7 @@ class A4ExamplesTest {
     }
 
     @Test
-    void ex7PrintsTrueForNotEqual() throws MyException {
+    void ex7PrintsTrueForNotEqual() throws Exception {
 
         PrgState state = runExample(
                 Examples.EX7,
@@ -203,7 +203,7 @@ class A4ExamplesTest {
     }
 
     @Test
-    void ex8AllocatesReferences() throws MyException {
+    void ex8AllocatesReferences() throws Exception {
 
         PrgState state = runExample(
                 Examples.EX8,
@@ -238,7 +238,7 @@ class A4ExamplesTest {
     }
 
     @Test
-    void ex9ReadsFromHeap() throws MyException {
+    void ex9ReadsFromHeap() throws Exception {
 
         PrgState state = runExample(
                 Examples.EX9,
@@ -255,7 +255,7 @@ class A4ExamplesTest {
     }
 
     @Test
-    void ex10WritesToHeap() throws MyException {
+    void ex10WritesToHeap() throws Exception {
 
         PrgState state = runExample(
                 Examples.EX10,
@@ -282,7 +282,7 @@ class A4ExamplesTest {
     }
 
     @Test
-    void ex11KeepsIndirectReferences() throws MyException {
+    void ex11KeepsIndirectReferences() throws Exception {
 
         PrgState state = runExample(
                 Examples.EX11,
@@ -316,7 +316,7 @@ class A4ExamplesTest {
     }
 
     @Test
-    void ex12RunsWhileLoop() throws MyException {
+    void ex12RunsWhileLoop() throws Exception {
 
         PrgState state = runExample(
                 Examples.EX12,

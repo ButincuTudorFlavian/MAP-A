@@ -204,7 +204,7 @@ class GarbageCollectorTest {
 
     @Test
     void ex9PrintsTwentyWithSafeGarbageCollector()
-            throws MyException {
+            throws Exception {
 
         IStmt program = sequence(
                 new VarDeclStmt(
@@ -264,7 +264,7 @@ class GarbageCollectorTest {
 
     @Test
     void logsHeapBeforeAndAfterCollection()
-            throws MyException, IOException {
+            throws Exception {
 
         IStmt program = sequence(
                 new VarDeclStmt(

@@ -31,7 +31,7 @@ class ControllerTest {
     }
 
     @Test
-    void oneStepExecutesSingleStatement() throws MyException {
+    void oneStepExecutesSingleStatement() throws Exception {
 
         IStmt program = new VarDeclStmt(
                 "a",
@@ -58,7 +58,7 @@ class ControllerTest {
     }
 
     @Test
-    void oneStepOnEmptyStackThrowsException() throws MyException {
+    void oneStepOnEmptyStackThrowsException() throws Exception {
 
         PrgState state = createState(new NopStmt());
 
@@ -76,7 +76,7 @@ class ControllerTest {
     }
 
     @Test
-    void allStepExecutesCompleteProgram() throws MyException {
+    void allStepExecutesCompleteProgram() throws Exception {
 
         IStmt program = new CompStmt(
                 new VarDeclStmt("v", new IntType()),
