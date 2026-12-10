@@ -1,6 +1,8 @@
 
 package interpreter.model;
 
+import interpreter.exceptions.MyException;
+import interpreter.exceptions.StatementException;
 import interpreter.model.adt.*;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.value.IValue;
@@ -8,8 +10,17 @@ import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
 import java.util.TreeMap;
+import java.util.Optional;
 
 public class PrgState {
+
+    private static int nextId = 1;
+
+    private static synchronized int newId() {
+        return nextId++;
+    }
+
+    private final int id;
 
     private IStack<IStmt> exeStack;
     private IDictionary<String, IValue> symTable;
@@ -26,13 +37,13 @@ public class PrgState {
             IHeap heap,
             IStmt originalProgram
     ) {
+        this.id = newId();
         this.exeStack = exeStack;
         this.symTable = symTable;
         this.out = out;
         this.fileTable = fileTable;
         this.heap = heap;
         this.originalProgram = originalProgram;
-
         this.exeStack.push(originalProgram);
     }
 
@@ -80,6 +91,22 @@ public class PrgState {
         );
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public boolean isNotCompleted() {
+        return !exeStack.isEmpty();
+    }
+
+    public Optional<PrgState> oneStep() throws MyException {
+        if (exeStack.isEmpty()) {
+            throw new StatementException("program state stack is empty");
+        }
+
+        IStmt currentStatement = exeStack.pop();
+        return currentStatement.execute(this);
+    }
     public IStack<IStmt> getExeStack() {
         return exeStack;
     }
@@ -128,6 +155,7 @@ public class PrgState {
 
     public String toLogString() {
         StringBuilder sb = new StringBuilder();
+        sb.append("Id: ").append(id).append('\n');
 
         sb.append("ExeStack:\n");
 

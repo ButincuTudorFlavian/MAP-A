@@ -303,4 +303,15 @@ public final class Examples {
     );
 
 
+    public static final IStmt EX13 = sequence(
+      new VarDeclStmt("a", new IntType()),
+      new NewStmt(
+              "a",
+              new ValueExp(new IntValue(2))
+      ),
+      new PrintStmt(
+                    new VarExp("a")
+      )
+    );
+
 }

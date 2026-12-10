@@ -17,9 +17,7 @@ public class MyHeap implements IHeap {
     @Override
     public int allocate(IValue value) {
         int address = nextFree++;
-
         heap.put(address, value);
-
         return address;
     }
 
@@ -30,7 +28,6 @@ public class MyHeap implements IHeap {
                     "Address " + address + " is not in the heap"
             );
         }
-
         return heap.get(address);
     }
 

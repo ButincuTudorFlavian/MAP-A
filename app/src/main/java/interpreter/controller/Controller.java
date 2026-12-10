@@ -19,18 +19,7 @@ public class Controller {
     }
 
     public PrgState oneStep(PrgState state) throws MyException {
-
-        IStack<IStmt> stack = state.getExeStack();
-
-        if (stack.isEmpty()) {
-            throw new StatementException(
-                    "program state stack is empty"
-            );
-        }
-
-        IStmt currentStatement = stack.pop();
-
-        currentStatement.execute(state);
+        state.oneStep();
         return state;
     }
 
@@ -44,9 +33,9 @@ public class Controller {
             display(program);
         }
 
-        while (!program.getExeStack().isEmpty()) {
+        while (program.isNotCompleted()) {
 
-            program = oneStep(program);
+            program.oneStep();
 
             repo.logPrgStateExec();
 

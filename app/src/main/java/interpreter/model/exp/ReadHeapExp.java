@@ -26,8 +26,7 @@ public record ReadHeapExp(IExp exp) implements IExp {
 
         if (!heap.isDefined(ref.address())) {
             throw new ExpressionException(
-                    "rH: address " + ref.address()
-                            + " is not in the heap"
+                    "rH: address " + ref.address() + " is not in the heap"
             );
         }
 

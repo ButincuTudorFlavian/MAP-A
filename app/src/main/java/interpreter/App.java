@@ -29,7 +29,8 @@ public class App {
                 Examples.EX9,
                 Examples.EX10,
                 Examples.EX11,
-                Examples.EX12
+                Examples.EX12,
+                Examples.EX13
         );
 
 

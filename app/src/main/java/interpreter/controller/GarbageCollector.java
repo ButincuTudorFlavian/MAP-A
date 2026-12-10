@@ -29,12 +29,8 @@ public final class GarbageCollector {
             Set<Integer> symTableAddr,
             Map<Integer, IValue> heap
     ) {
-        return heap.entrySet().stream()
-                .filter(entry -> symTableAddr.contains(entry.getKey()))
-                .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        Map.Entry::getValue
-                ));
+        return heap.entrySet().stream().filter(entry -> symTableAddr.contains(entry.getKey()))
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
 
     public static Set<Integer> reachableAddresses(
@@ -69,16 +65,11 @@ public final class GarbageCollector {
             Set<Integer> symTableAddr,
             Map<Integer, IValue> heap
     ) {
-        Set<Integer> reachable = reachableAddresses(
-                symTableAddr,
-                heap
+        Set<Integer> reachable = reachableAddresses(symTableAddr, heap
         );
 
-        return heap.entrySet().stream()
-                .filter(entry -> reachable.contains(entry.getKey()))
-                .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        Map.Entry::getValue
+        return heap.entrySet().stream().filter(entry -> reachable.contains(entry.getKey()))
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue
                 ));
     }
 }
