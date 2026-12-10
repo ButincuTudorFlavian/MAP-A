@@ -1,12 +1,10 @@
-
 package interpreter.model.adt;
 
 import interpreter.exceptions.ADTException;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.ArrayList;
-import java.util.List;
+
 public class MyList<T> implements IList<T> {
 
     private final List<T> list;
@@ -16,12 +14,12 @@ public class MyList<T> implements IList<T> {
     }
 
     @Override
-    public void add(T value) {
+    public synchronized void add(T value) {
         list.add(value);
     }
 
     @Override
-    public T get(int index) throws ADTException {
+    public synchronized T get(int index) throws ADTException {
 
         if (index < 0 || index >= list.size()) {
             throw new ADTException(
@@ -33,18 +31,17 @@ public class MyList<T> implements IList<T> {
     }
 
     @Override
-    public int size() {
+    public synchronized int size() {
         return list.size();
     }
 
     @Override
-    public String toString() {
-        return list.toString();
-    }
-
-    @Override
-    public List<T> toList() {
+    public synchronized List<T> toList() {
         return new ArrayList<>(list);
     }
 
+    @Override
+    public synchronized String toString() {
+        return list.toString();
+    }
 }
