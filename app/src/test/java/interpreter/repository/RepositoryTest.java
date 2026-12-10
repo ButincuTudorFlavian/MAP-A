@@ -32,12 +32,12 @@ class RepositoryTest {
 
     @Test
     void repositoryStoresInitialProgramState() {
-        assertNotNull(repository.getCrtPrg());
+        assertNotNull(repository.getPrgList().getFirst());
     }
 
     @Test
-    void getCrtPrgReturnsCorrectState() {
-        PrgState result = repository.getCrtPrg();
+    void getPrgListReturnsCorrectState() {
+        PrgState result = repository.getPrgList().getFirst();
 
         assertSame(initialState, result);
     }
@@ -49,7 +49,7 @@ class RepositoryTest {
                 new IntValue(10)
         );
 
-        PrgState result = repository.getCrtPrg();
+        PrgState result = repository.getPrgList().getFirst();
 
         assertTrue(result.getSymTable().isDefined("a"));
     }
@@ -58,15 +58,15 @@ class RepositoryTest {
     void repositoryPreservesOutput() {
         initialState.getOut().add(new IntValue(25));
 
-        PrgState result = repository.getCrtPrg();
+        PrgState result = repository.getPrgList().getFirst();
 
         assertEquals(1, result.getOut().size());
     }
 
     @Test
     void repositoryReturnsSameStateInstance() {
-        PrgState first = repository.getCrtPrg();
-        PrgState second = repository.getCrtPrg();
+        PrgState first = repository.getPrgList().getFirst();
+        PrgState second = repository.getPrgList().getFirst();
 
         assertSame(first, second);
     }

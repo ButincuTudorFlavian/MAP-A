@@ -1,4 +1,3 @@
-
 package interpreter.repository;
 
 import interpreter.exceptions.MyException;
@@ -13,7 +12,7 @@ import java.util.List;
 
 public class Repository implements IRepository {
 
-    private final List<PrgState> programStates;
+    private List<PrgState> programStates;
     private final String logFilePath;
 
     public Repository(
@@ -25,23 +24,28 @@ public class Repository implements IRepository {
         this.logFilePath = logFilePath;
     }
 
-    // Păstrăm constructorul vechi pentru A2.
     public Repository(PrgState initialState) {
         this(initialState, "log.txt");
     }
 
     @Override
-    public PrgState getCrtPrg() {
-        return programStates.get(0);
+    public List<PrgState> getPrgList() {
+        return new ArrayList<>(programStates);
     }
 
     @Override
-    public void logPrgStateExec() throws MyException {
+    public void setPrgList(List<PrgState> prgList) {
+        this.programStates = new ArrayList<>(prgList);
+    }
+
+    @Override
+    public void logPrgStateExec(PrgState state)
+            throws MyException {
 
         try (BufferedWriter writer = new BufferedWriter(
                 new FileWriter(logFilePath, true)
         )) {
-            writer.write(getCrtPrg().toLogString());
+            writer.write(state.toLogString());
             writer.newLine();
 
         } catch (IOException e) {

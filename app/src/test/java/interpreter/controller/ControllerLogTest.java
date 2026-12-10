@@ -106,7 +106,7 @@ class ControllerLogTest {
 
         assertThrows(
                 interpreter.exceptions.RepositoryException.class,
-                repo::logPrgStateExec
+                () -> repo.logPrgStateExec(state)
         );
     }
 }

@@ -25,9 +25,9 @@ public class Controller {
 
     public void allStep() throws MyException {
 
-        PrgState program = repo.getCrtPrg();
+        PrgState program = repo.getPrgList().getFirst();
 
-        repo.logPrgStateExec();
+        repo.logPrgStateExec(program);
 
         if (displayFlag) {
             display(program);
@@ -37,7 +37,7 @@ public class Controller {
 
             program.oneStep();
 
-            repo.logPrgStateExec();
+            repo.logPrgStateExec(program);
 
             program.getHeap().setContent(
                     GarbageCollector.safeGarbageCollector(
@@ -50,7 +50,7 @@ public class Controller {
                     )
             );
 
-            repo.logPrgStateExec();
+            repo.logPrgStateExec(program);
 
             if (displayFlag) {
                 display(program);
