@@ -1,6 +1,8 @@
 
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
@@ -14,7 +16,7 @@ public record NewStmt(
 ) implements IStmt {
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
 
         if (!symTable.isDefined(varName)) {
@@ -33,8 +35,7 @@ public record NewStmt(
 
         if (!value.getType().equals(ref.locationType())) {
             throw new StatementException(
-                    "new: " + exp + " has type " + value.getType()
-                            + ", expected " + ref.locationType()
+                    "new: " + exp + " has type " + value.getType() + ", expected " + ref.locationType()
             );
         }
 
@@ -45,7 +46,7 @@ public record NewStmt(
                 new RefValue(address, ref.locationType())
         );
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

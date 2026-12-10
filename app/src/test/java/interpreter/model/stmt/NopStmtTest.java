@@ -24,10 +24,9 @@ class NopStmtTest {
                 program
         );
 
-        PrgState result =
-                state.getExeStack().pop().execute(state);
+        var result = state.getExeStack().pop().execute(state);
 
-        assertSame(state, result);
+        assertTrue(result.isEmpty());
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(0, state.getOut().size());
         assertFalse(state.getSymTable().isDefined("x"));

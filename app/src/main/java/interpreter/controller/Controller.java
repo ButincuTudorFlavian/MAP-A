@@ -30,7 +30,8 @@ public class Controller {
 
         IStmt currentStatement = stack.pop();
 
-        return currentStatement.execute(state);
+        currentStatement.execute(state);
+        return state;
     }
 
     public void allStep() throws MyException {

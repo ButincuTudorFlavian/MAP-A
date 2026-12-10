@@ -1,6 +1,8 @@
 
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
@@ -14,7 +16,7 @@ public record WriteHeapStmt(
 ) implements IStmt {
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
 
         if (!symTable.isDefined(varName)) {
@@ -33,21 +35,19 @@ public record WriteHeapStmt(
 
         if (!state.getHeap().isDefined(ref.address())) {
             throw new StatementException(
-                    "wH: address " + ref.address()
-                            + " is not in the heap"
+                    "wH: address " + ref.address() + " is not in the heap"
             );
         }
 
         if (!value.getType().equals(ref.locationType())) {
             throw new StatementException(
-                    "wH: " + exp + " has type " + value.getType()
-                            + ", expected " + ref.locationType()
+                    "wH: " + exp + " has type " + value.getType() + ", expected " + ref.locationType()
             );
         }
 
         state.getHeap().update(ref.address(), value);
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

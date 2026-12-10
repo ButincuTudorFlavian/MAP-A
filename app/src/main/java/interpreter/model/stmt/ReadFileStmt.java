@@ -1,6 +1,8 @@
 
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
@@ -18,7 +20,7 @@ public record ReadFileStmt(
 ) implements IStmt {
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
 
         var symTable = state.getSymTable();
 
@@ -70,7 +72,7 @@ public record ReadFileStmt(
             );
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override
