@@ -314,4 +314,35 @@ public final class Examples {
       )
     );
 
+
+    public static final IStmt EX14 = sequence(
+            new VarDeclStmt("v", new IntType()),
+            new VarDeclStmt("a", new RefType(new IntType())),
+            new AssignStmt(
+                    "v",
+                    new ValueExp(new IntValue(10))
+            ),
+            new NewStmt(
+                    "a",
+                    new ValueExp(new IntValue(22))
+            ),
+            new ForkStmt(sequence(
+                    new WriteHeapStmt(
+                            "a",
+                            new ValueExp(new IntValue(30))
+                    ),
+                    new AssignStmt(
+                            "v",
+                            new ValueExp(new IntValue(32))
+                    ),
+                    new PrintStmt(new VarExp("v")),
+                    new PrintStmt(
+                            new ReadHeapExp(new VarExp("a"))
+                    )
+            )),
+            new PrintStmt(new VarExp("v")),
+            new PrintStmt(
+                    new ReadHeapExp(new VarExp("a"))
+            )
+    );
 }
